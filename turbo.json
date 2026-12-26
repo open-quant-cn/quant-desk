@@ -25,7 +25,9 @@
 			"cache": false,
 			"persistent": true
 		},
-		"test": {},
+		"test": {
+			"passThroughEnv": ["TEST_DB_DSN", "TEST_MIGRATION_DIR", "TEST_REDIS_URL"]
+		},
 		"vet": {}
 	},
 	"globalEnv": ["CI", "NODE_ENV", "VITE_SERVER_URL"],

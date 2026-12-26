@@ -1,6 +1,8 @@
 node_modules/
 .turbo/
 /server/bin/
+/server/data/*
+!/server/data/.keep
 .env
 .env.*
 !.env.example

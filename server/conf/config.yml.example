@@ -1,4 +1,25 @@
-# Copy to config.yml for local use. Keep private values out of this example.
+# Copy this file to server/conf/config.yml to customize local settings.
+# The defaults below work without installing MySQL or PostgreSQL.
+# Values in config.yml override the defaults. Environment variables take
+# precedence over this file; command-line flags take the highest precedence.
+# Do not put passwords or other secrets in this example file.
+
 server:
+  # Listen address. Use 127.0.0.1 to allow connections only from this computer.
+  # Docker overrides this with --host=0.0.0.0 so the Web service can connect.
   host: 127.0.0.1
+
+  # HTTP port. Visit http://127.0.0.1:3000/health to check the server.
+  # Change this when port 3000 is already in use.
   port: 3000
+
+db:
+  # Database connection string. The default SQLite setting needs no service.
+  # The file is created automatically relative to the server working
+  # directory: server/data/quant-desk.db when started from server/.
+  # Use sqlite://:memory: for temporary data that disappears on shutdown.
+  dsn: sqlite://data/quant-desk.db
+
+  # Database logging: silent, error, warn, info, or debug.
+  # Keep error for normal use; use info or debug when troubleshooting SQL.
+  log_level: error

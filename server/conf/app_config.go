@@ -6,6 +6,7 @@ import (
 	"sync/atomic"
 
 	"github.com/open-quant-cn/quant-desk/server/common/config"
+	"github.com/open-quant-cn/quant-desk/server/common/dbs"
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v3"
 )
@@ -13,12 +14,14 @@ import (
 const (
 	DefaultHost = "127.0.0.1"
 	DefaultPort = 3000
+	DefaultDSN  = "sqlite://data/quant-desk.db"
 )
 
 var current atomic.Pointer[AppConfig]
 
 type AppConfig struct {
-	Server Server `yaml:"server"`
+	Server Server       `yaml:"server"`
+	DB     dbs.DBConfig `yaml:"db"`
 }
 
 type Server struct {
@@ -40,8 +43,15 @@ func DefaultServer() Server {
 	return Server{Host: DefaultHost, Port: DefaultPort}
 }
 
+func DefaultDB() dbs.DBConfig {
+	return dbs.DBConfig{
+		DSN:      DefaultDSN,
+		LogLevel: "error",
+	}
+}
+
 func Load(cmd *cobra.Command) error {
-	cfg := AppConfig{Server: DefaultServer()}
+	cfg := AppConfig{Server: DefaultServer(), DB: DefaultDB()}
 	if err := config.Initialize("config.yml", &cfg, cmd); err != nil {
 		return err
 	}
@@ -61,6 +71,9 @@ func (cfg AppConfig) Validate() error {
 	}
 	if cfg.Server.Port == 0 {
 		return errors.New("server.port must be between 1 and 65535")
+	}
+	if strings.TrimSpace(cfg.DB.DSN) == "" {
+		return errors.New("db.dsn cannot be blank")
 	}
 	return nil
 }

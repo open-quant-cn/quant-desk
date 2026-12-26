@@ -26,6 +26,10 @@ services:
     init: true
     ports:
       - "127.0.0.1:3000:3000"
+    environment:
+      QUANT_DESK_SERVER_DB_DSN: sqlite:///app/data/quant-desk.db
+    volumes:
+      - ./server/data:/app/data
     healthcheck:
       test: ["CMD", "wget", "-Y", "off", "-q", "--spider", "http://127.0.0.1:3000/health"]
       interval: 10s

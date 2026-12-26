@@ -9,6 +9,7 @@ import (
 	"github.com/gofiber/fiber/v3"
 	"github.com/open-quant-cn/quant-desk/server/common/config"
 	"github.com/open-quant-cn/quant-desk/server/conf"
+	"github.com/open-quant-cn/quant-desk/server/infra/db"
 	"github.com/spf13/cobra"
 )
 
@@ -20,6 +21,12 @@ var serveCmd = &cobra.Command{
 		if err := conf.Load(cmd); err != nil {
 			return err
 		}
+		databases := db.MustInit(&conf.Get().DB)
+		defer func() {
+			if err := databases.Close(); err != nil {
+				_, _ = fmt.Fprintf(cmd.ErrOrStderr(), "close app database: %v\n", err)
+			}
+		}()
 
 		ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
 		defer stop()

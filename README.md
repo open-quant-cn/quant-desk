@@ -55,8 +55,12 @@ cp -n server/conf/config.yml.example server/conf/config.yml
 | --- | --- | --- | --- |
 | `server.host` | `127.0.0.1` | `QUANT_DESK_SERVER_HOST` | `--host` |
 | `server.port` | `3000` | `QUANT_DESK_SERVER_PORT` | `--port` |
+| `db.dsn` | `sqlite://data/quant-desk.db` | `QUANT_DESK_SERVER_DB_DSN` | — |
+| `db.log_level` | `error` | `QUANT_DESK_SERVER_DB_LOG_LEVEL` | — |
 
 显式命令行参数优先于非空环境变量，环境变量优先于文件。修改后重新启动服务。Docker 容器默认不挂载宿主机的配置文件。
+
+服务加载配置后通过 `server/infra/db` 初始化 `AppConfig.DB`，数据库连接失败时不会监听 HTTP 端口。默认使用 SQLite，数据库文件相对于进程工作目录生成；从 `server` 启动时为 `server/data/quant-desk.db`。该目录只提交 `.keep`，数据库文件及 SQLite 附属文件均由 Git 忽略。Docker Compose 将 `server/data` 映射到容器 `/app/data`，并通过环境变量设置绝对路径 `sqlite:///app/data/quant-desk.db`，因此持久化文件仍位于宿主机的 `server/data/quant-desk.db`。
 
 启动时调用 `conf.Load(cmd)`，成功后内部代码通过 `conf.Get()` 只读访问全局配置。首次加载成功前，`Get()` 返回 `nil`。后续加载失败会保留上一次有效配置。
 
