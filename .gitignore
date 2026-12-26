@@ -1,0 +1,10 @@
+node_modules/
+.turbo/
+/server/bin/
+.env
+.env.*
+!.env.example
+.DS_Store
+/web/dist/
+/web/.tanstack/
+/web/src/routeTree.gen.ts

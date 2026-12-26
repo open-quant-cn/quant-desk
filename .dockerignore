@@ -1,0 +1,17 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!server/go.mod
+!server/go.sum
+!server/**/*.go
+!server/package.json
+!web/package.json
+!web/index.html
+!web/tsconfig.json
+!web/tsr.config.json
+!web/vite.config.ts
+!web/nginx.conf
+!web/src/**
+web/src/routeTree.gen.ts
+**/.env*

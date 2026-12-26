@@ -1,0 +1,12 @@
+{
+	"name": "@quant-desk/server",
+	"private": true,
+	"scripts": {
+		"dev": "go run . serve",
+		"build": "go build -o bin/quant-desk .",
+		"test": "go test ./...",
+		"vet": "go vet ./...",
+		"start": "./bin/quant-desk serve",
+		"lint": "biome check package.json && go vet ./..."
+	}
+}

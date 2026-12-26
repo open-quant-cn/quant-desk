@@ -1,0 +1,7 @@
+packages:
+  - server
+  - web
+
+allowBuilds:
+  lefthook: true
+  esbuild: true

@@ -1,0 +1,23 @@
+{
+	"name": "quant-desk",
+	"private": true,
+	"packageManager": "pnpm@12.23.0",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"lint": "biome check *.json *.js && turbo run lint",
+		"check-types": "turbo run check-types",
+		"start": "turbo run start",
+		"test": "turbo run test",
+		"vet": "turbo run vet",
+		"prepare": "lefthook install"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.14",
+		"@commitlint/cli": "20.5.3",
+		"@commitlint/config-conventional": "20.5.3",
+		"lefthook": "2.3.3",
+		"turbo": "2.11.17"
+	},
+	"type": "module"
+}

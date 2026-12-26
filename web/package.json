@@ -1,0 +1,30 @@
+{
+	"name": "@quant-desk/web",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"lint": "biome check .",
+		"check-types": "tsr generate && tsc --noEmit",
+		"start": "vite preview"
+	},
+	"dependencies": {
+		"@tanstack/react-router": "1.172.1",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"@tanstack/react-query": "^5.108.7"
+	},
+	"devDependencies": {
+		"@tanstack/router-cli": "^1.132.0",
+		"@tanstack/router-plugin": "1.170.3",
+		"@types/node": "^24.0.0",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"@vitejs/plugin-react": "^6.0.1",
+		"typescript": "^6.0.2",
+		"vite": "^8.0.0",
+		"tailwindcss": "^4.3.5",
+		"@tailwindcss/vite": "^4.3.5"
+	}
+}
