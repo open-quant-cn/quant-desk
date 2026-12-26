@@ -7,12 +7,9 @@ import (
 	"syscall"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/open-quant-cn/quant-desk/server/common/config"
+	"github.com/open-quant-cn/quant-desk/server/conf"
 	"github.com/spf13/cobra"
-)
-
-var (
-	host string
-	port uint16
 )
 
 var serveCmd = &cobra.Command{
@@ -20,18 +17,22 @@ var serveCmd = &cobra.Command{
 	Short: "Start the local HTTP server",
 	Args:  cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, _ []string) error {
+		if err := conf.Load(cmd); err != nil {
+			return err
+		}
+
 		ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
 		defer stop()
 
-		addr := fmt.Sprintf("%s:%d", host, port)
+		server := conf.Get().Server
+		addr := fmt.Sprintf("%s:%d", server.Host, server.Port)
 		return newApp().Listen(addr, fiber.ListenConfig{GracefulContext: ctx})
 	},
 }
 
 func init() {
 	rootCmd.AddCommand(serveCmd)
-	serveCmd.Flags().StringVar(&host, "host", "127.0.0.1", "HTTP listen address")
-	serveCmd.Flags().Uint16Var(&port, "port", 3000, "HTTP port")
+	config.RegisterFlags(serveCmd, conf.DefaultServer())
 }
 
 func newApp() *fiber.App {

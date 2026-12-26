@@ -39,6 +39,31 @@ go run . serve
 
 服务默认监听本机地址。另开终端执行 `curl http://127.0.0.1:3000/health`，正常时返回 `{"status":"ok"}`。在服务终端按 Ctrl+C 退出。
 
+## 本地配置
+
+仓库维护 [config.yml.example](server/conf/config.yml.example) 作为配置示例。新增配置项时同步更新示例，避免写入私密值。首次本地测试可在仓库根目录复制一份，Git 会忽略本地的 `config.yml`。
+
+```sh
+cp -n server/conf/config.yml.example server/conf/config.yml
+```
+
+[CLI 入口](server/main.go) 优先读取 `~/.quant-desk/config.yml`，不会自动加载 `.example` 文件。
+
+找不到用户目录下的文件时，从进程当前目录开始，最多向上查找 4 级。每级依次检查 `config.yml`、`conf/config.yml`、`config/config.yml`。只读取首个命中的文件。读取失败、字段拼写错误或配置无效时，服务会报错退出。所有位置都没有文件时，仍可使用环境变量或命令行参数启动。
+
+| 字段 | 默认值 | 环境变量 | 命令行参数 |
+| --- | --- | --- | --- |
+| `server.host` | `127.0.0.1` | `QUANT_DESK_SERVER_HOST` | `--host` |
+| `server.port` | `3000` | `QUANT_DESK_SERVER_PORT` | `--port` |
+
+显式命令行参数优先于非空环境变量，环境变量优先于文件。修改后重新启动服务。Docker 容器默认不挂载宿主机的配置文件。
+
+启动时调用 `conf.Load(cmd)`，成功后内部代码通过 `conf.Get()` 只读访问全局配置。首次加载成功前，`Get()` 返回 `nil`。后续加载失败会保留上一次有效配置。
+
+直接调用 `conf.Load(nil)` 的单元测试不会执行 `main()`，因此不会自动搜索 `~/.quant-desk`。测试仍会读取工作目录及其上级目录的配置和环境变量，可用 `t.Chdir` 和 `t.Setenv` 隔离。多次调用 `AddConfigPath` 时，最后注册的目录最先查找。
+
+应用配置定义在 [server/conf/app_config.go](server/conf/app_config.go)。[通用加载包](server/common/config/config.go) 的 `config.Initialize("config.yml", &cfg, cmd)` 先解析主文件，再依次处理 `file`、`env` 和 `flag` 标签，最后统一校验。传入 `nil` 只跳过命令行参数覆盖，校验仍然执行。比如 `file:"settings.yml"` 从主文件所在目录优先读取子配置，再按搜索路径查找。显式引用的文件缺失会报错。标签值为 `-` 时跳过该字段及其子字段。
+
 ## 从仓库根目录运行
 
 使用 Node.js 24、pnpm 12.23.0 和 Go 1.26，通过 Turborepo 运行两个项目。

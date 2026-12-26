@@ -1,0 +1,4 @@
+# Copy to config.yml for local use. Keep private values out of this example.
+server:
+  host: 127.0.0.1
+  port: 3000

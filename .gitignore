@@ -4,6 +4,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+config.yml
 .DS_Store
 /web/dist/
 /web/.tanstack/

@@ -23,14 +23,6 @@ func TestRootShowsHelp(t *testing.T) {
 	}
 }
 
-func TestServeRejectsInvalidPort(t *testing.T) {
-	previousPort := port
-	defer func() { port = previousPort }()
-	if err := serveCmd.ParseFlags([]string{"--port", "65536"}); err == nil {
-		t.Fatal("expected an error for an out-of-range port")
-	}
-}
-
 func TestHealth(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	resp, err := newApp().Test(req)

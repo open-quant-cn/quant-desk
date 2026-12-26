@@ -15,11 +15,13 @@
 			"outputs": ["src/routeTree.gen.ts"]
 		},
 		"dev": {
+			"passThroughEnv": ["QUANT_DESK_SERVER_HOST", "QUANT_DESK_SERVER_PORT"],
 			"cache": false,
 			"persistent": true
 		},
 		"start": {
 			"dependsOn": ["build"],
+			"passThroughEnv": ["QUANT_DESK_SERVER_HOST", "QUANT_DESK_SERVER_PORT"],
 			"cache": false,
 			"persistent": true
 		},
